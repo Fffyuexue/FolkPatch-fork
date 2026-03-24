@@ -28,7 +28,7 @@ jobs:
       contents: write
     steps:
       - name: Checkout
-        uses: actions/checkout@v5
+        uses: actions/checkout@v6
         with:
           fetch-depth: 0
 
@@ -47,7 +47,7 @@ jobs:
           java-version: 21
 
       - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v5
+        uses: gradle/actions/setup-gradle@v6
 
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3.2.2
@@ -62,7 +62,7 @@ jobs:
           rustup target install aarch64-linux-android
 
       - name: Cache Rust
-        uses: Swatinem/rust-cache@v2.7.7
+        uses: Swatinem/rust-cache@v2.9.1
         with:
           workspaces: apd
           cache-targets: false
@@ -103,7 +103,7 @@ jobs:
           fi
 
       - name: Upload build artifact
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v7
         with:
           name: APatch
           path: ${{ steps.get_apk.outputs.apk_path }}
